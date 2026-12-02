@@ -813,6 +813,15 @@ main > section { width: calc(100vw - 33.333vw); margin-left: 33.333vw; }
   .hero-intro { max-width: 120mm; font-size: 11pt; }
   .hero-identity { top: 12mm; right: 18mm; }
   .hero-coordinate { right: 18mm; }
+  .coordinate-b {
+    top: 26mm;
+    right: 18mm;
+    bottom: auto;
+    left: auto;
+    width: auto;
+    transform: none;
+    text-align: right;
+  }
   .hero-bottomline { right: 18mm; bottom: 10mm; left: 18mm; }
 
   .work-section { padding: 0; }
