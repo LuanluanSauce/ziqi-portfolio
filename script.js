@@ -905,4 +905,12 @@ document.querySelectorAll('a[href="mailto:zx339@cantab.ac.uk"]').forEach(link =>
   link.addEventListener("contextmenu", () => showToast("Email: zx339@cantab.ac.uk"));
 });
 
+// Printing is a document view rather than a viewport snapshot. Make every
+// project image available before the browser lays out the sequential PDF.
+addEventListener("beforeprint", () => {
+  document.querySelectorAll("img[loading='lazy']").forEach(image => {
+    image.loading = "eager";
+  });
+});
+
 

@@ -517,6 +517,7 @@ main > section { width: calc(100vw - 33.333vw); margin-left: 33.333vw; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.print-portrait-photo { display: none; }
 .portrait-profile {
   position: absolute;
   z-index: 5;
@@ -718,4 +719,175 @@ main > section { width: calc(100vw - 33.333vw); margin-left: 33.333vw; }
   .profile-device-caption { font-size: 8px; }
   .project-title { font-size: 29px; }
   .project-desc { font-size: 16px; }
+}
+
+/* Sequential portfolio document: preserve the web composition without
+   carrying the fixed portrait through every printed page. */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+
+  html {
+    width: 297mm;
+    scroll-behavior: auto !important;
+    scroll-snap-type: none !important;
+  }
+  body {
+    width: 297mm;
+    margin: 0;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .site-header,
+  .site-footer,
+  .site-cursor,
+  .skip-link,
+  .toast,
+  .hero-actions,
+  .kimi-pet-hint,
+  .kimi-pet-status,
+  .kimi-spark-layer { display: none !important; }
+
+  .site-shell,
+  main { width: 100%; overflow: visible; }
+  main { position: relative; display: block; }
+  main > section { width: 100%; margin: 0; scroll-snap-align: none; }
+
+  .portrait-stage {
+    position: absolute !important;
+    z-index: 2;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 0;
+    display: block;
+    width: 33.333%;
+    height: 210mm;
+    padding: 18mm 8mm 12mm;
+    overflow: hidden;
+    border-right: 1px solid #d4d5d2;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .portrait-stage::before { z-index: 0; }
+  .ascii-portrait-canvas,
+  .ascii-portrait-text { display: none !important; }
+  .print-portrait-photo {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 145mm;
+    object-fit: cover;
+    object-position: 50% 48%;
+  }
+  .portrait-profile {
+    display: none !important;
+  }
+
+  .hero {
+    width: 66.667%;
+    height: 210mm;
+    min-height: 210mm;
+    margin-left: 33.333%;
+    padding: 24mm 18mm 18mm;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+  .hero-copy {
+    width: 100%;
+    padding: 0;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero h1 { font-size: 39pt; }
+  .hero-intro { max-width: 120mm; font-size: 11pt; }
+  .hero-identity { top: 12mm; right: 18mm; }
+  .hero-coordinate { right: 18mm; }
+  .hero-bottomline { right: 18mm; bottom: 10mm; left: 18mm; }
+
+  .work-section { padding: 0; }
+  .work-section .project-grid { display: block; }
+  .work-section .project-card,
+  .work-section .project-card-feature,
+  .work-section .project-card-wide {
+    display: grid !important;
+    grid-template-columns: 48% 52% !important;
+    width: 100%;
+    height: 210mm;
+    min-height: 210mm;
+    overflow: hidden;
+    border: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .work-section .project-info,
+  .work-section .project-card-feature .project-info,
+  .work-section .project-card-wide .project-info {
+    order: 1;
+    align-content: center;
+    min-width: 0;
+    padding: 15mm 14mm;
+    border-right: 1px solid #d4d5d2;
+  }
+  .work-section .project-visual {
+    position: relative;
+    order: 2;
+    height: 210mm;
+    min-height: 210mm;
+    overflow: hidden;
+  }
+  .project-title { font-size: 28pt; }
+  .project-desc { font-size: 12pt; line-height: 1.45; }
+  .project-inline-detail { gap: 3mm; margin-top: 5mm; padding-top: 4mm; }
+  .project-inline-detail p,
+  .project-inline-detail li { font-size: 8.6pt; line-height: 1.45; }
+  .project-inline-detail ul { gap: 1.5mm; }
+  .project-inline-detail small,
+  .project-inline-detail a { font-size: 7.4pt; }
+  .tag-list i { font-size: 7pt; }
+  .work-footnote { display: none; }
+  .github-repo-stack,
+  .cfd-results-archive,
+  .research-archive,
+  .lean-archive,
+  .video-archive {
+    height: 174mm;
+    min-height: 0;
+  }
+
+  .playground-section,
+  .about-section,
+  .open-models-section,
+  .contact-section {
+    width: 100%;
+    height: 210mm;
+    min-height: 210mm;
+    padding: 15mm 18mm !important;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+  .playground-section .section-heading,
+  .about-section .section-heading { margin-bottom: 8mm; }
+  .playground-layout { gap: 12mm; }
+  .profile-device { width: 58mm; margin-right: 10mm; }
+  .profile-frame { padding: 7mm 2mm 2mm; border-radius: 10mm; transform: none; }
+  .iphone-screen { border-radius: 8mm; }
+  .about-grid { gap: 12mm; }
+  .open-models-section { padding-right: 28mm !important; }
+  .kimi-pet-zone { right: 18mm; bottom: 16mm; transform: scale(.82); transform-origin: right bottom; }
+  .contact-section {
+    break-after: auto;
+    page-break-after: auto;
+  }
 }
